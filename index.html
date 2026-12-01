@@ -10,10 +10,10 @@ addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('
 const f=()=>{const y=innerHeight*.4;let c=null;S.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)c=s});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){const t=S.filter(s=>s.getBoundingClientRect().top<innerHeight);if(t.length){const h=t.find(s=>'#'+s.id===location.hash);c=h||t[t.length-1]}}L.forEach(a=>{const on=c&&a.getAttribute('href')==='#'+c.id;a.classList.toggle('on',!!on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 addEventListener('scroll',f,{passive:true});addEventListener('hashchange',f);addEventListener('resize',f);f()});</script>
 <style>
-@font-face{font-family:"GenSenRounded";src:url("fonts/gensen-R.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"GenSenRounded";src:url("fonts/gensen-M.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"GenSenRounded";src:url("fonts/gensen-B.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"GenSenRounded";src:url("fonts/gensen-H.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"GenSenRounded";src:url("gensen-R.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"GenSenRounded";src:url("gensen-M.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"GenSenRounded";src:url("gensen-B.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"GenSenRounded";src:url("gensen-H.woff2") format("woff2");font-weight:900;font-display:swap}
 /* 版型：依「作品集_01～03」排版稿，一個專案一段長捲動區塊，每段用自己的主題色 */
 :root{
   color-scheme: light;
@@ -279,7 +279,7 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
 <!-- ============ 01 ============ -->
 <section class="project" id="p01" aria-labelledby="t01">
   <div class="hero">
-    <div class="slide" role="img" aria-label="解密科技寶藏 Instagram 貼文與手機畫面展示"><img class="main" src="img/01-bg.webp" width="3200" height="2133" alt=""><img class="ly" src="img/01-L0.webp" width="741" height="933" alt="" style="--i:0;left:0.0%;top:50.7267%;width:23.1562%"><img class="ly" src="img/01-L1.webp" width="1050" height="1219" alt="" style="--i:1;left:12.125%;top:33.3333%;width:32.8125%"><img class="ly" src="img/01-L2.webp" width="1389" height="1853" alt="" style="--i:2;left:26.2812%;top:13.1271%;width:43.4062%"><img class="ly" src="img/01-L3.webp" width="1076" height="897" alt="" style="--i:3;left:56.9375%;top:19.7375%;width:33.625%"><img class="ly" src="img/01-L4.webp" width="701" height="1117" alt="" style="--i:4;left:78.0938%;top:0.0%;width:21.9062%"></div>
+    <div class="slide" role="img" aria-label="解密科技寶藏 Instagram 貼文與手機畫面展示"><img class="main" src="01-bg.webp" width="3200" height="2133" alt=""><img class="ly" src="01-L0.webp" width="741" height="933" alt="" style="--i:0;left:0.0%;top:50.7267%;width:23.1562%"><img class="ly" src="01-L1.webp" width="1050" height="1219" alt="" style="--i:1;left:12.125%;top:33.3333%;width:32.8125%"><img class="ly" src="01-L2.webp" width="1389" height="1853" alt="" style="--i:2;left:26.2812%;top:13.1271%;width:43.4062%"><img class="ly" src="01-L3.webp" width="1076" height="897" alt="" style="--i:3;left:56.9375%;top:19.7375%;width:33.625%"><img class="ly" src="01-L4.webp" width="701" height="1117" alt="" style="--i:4;left:78.0938%;top:0.0%;width:21.9062%"></div>
     <div class="tags">#社群設計 #社群企劃</div>
     <div class="label"><div class="num">01</div><div class="name">解密科技寶藏｜社群維運</div></div>
   </div>
@@ -296,16 +296,16 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
       <div><h3>【設計策略】</h3><p>以懶人包式圖文與結合時事梗，將複雜科技轉化為易讀又有趣的生活常識，同時融入官方吉祥物「鐵克」與「魯基」，為貼文增添親和力與趣味性。</p></div>
     </div>
   </div></div>
-  <div class="full zoom" style="--soft:#dfe0e7"><div class="zw"><img class="zb" src="img/01-process-base.webp" width="2250" height="1225" alt="貼文結構：解析產業痛點與現況、拆解穿戴步驟、帶出技術亮點與成效、加入吉祥物 CTA" loading="lazy"><img class="zt" src="img/01-process-text.webp" width="2250" height="1225" alt="" aria-hidden="true" loading="lazy"></div></div>
+  <div class="full zoom" style="--soft:#dfe0e7"><div class="zw"><img class="zb" src="01-process-base.webp" width="2250" height="1225" alt="貼文結構：解析產業痛點與現況、拆解穿戴步驟、帶出技術亮點與成效、加入吉祥物 CTA" loading="lazy"><img class="zt" src="01-process-text.webp" width="2250" height="1225" alt="" aria-hidden="true" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">懶人包式圖文</span><p>讓科技走入大眾生活！</p></div></div>
-  <div class="full wall"><img src="img/01-wall.webp" width="1800" height="1044" alt="解密科技寶藏歷年貼文拼貼" loading="lazy"></div>
+  <div class="full wall"><img src="01-wall.webp" width="1800" height="1044" alt="解密科技寶藏歷年貼文拼貼" loading="lazy"></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>獲選為年度公部門社群營運成功典範！</p></div></div>
 </section>
 
 <!-- ============ 02 ============ -->
 <section class="project" id="p02" aria-labelledby="t02">
   <div class="hero">
-    <div class="wave"><img class="main" src="img/02-hero-noarm.webp" width="2250" height="1500" alt="肺炎鏈球菌衛教雙面 DM 與血清型3 IP 角色展示"><img class="arm" src="img/02-arm.webp" width="90" height="140" alt="" aria-hidden="true"></div>
+    <div class="wave"><img class="main" src="02-hero-noarm.webp" width="2250" height="1500" alt="肺炎鏈球菌衛教雙面 DM 與血清型3 IP 角色展示"><img class="arm" src="02-arm.webp" width="90" height="140" alt="" aria-hidden="true"></div>
     <div class="tags">#主視覺設計 #IP設計 #衛教文宣設計</div>
     <div class="label"><div class="num">02</div><div class="name">肺炎鏈球菌衛教｜視覺設計</div></div>
   </div>
@@ -325,7 +325,7 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
   <div class="soft ip"><div class="wrap">
     <div class="head"><span class="pill">IP 設計理念</span></div>
     <ul class="l"><li>邪惡的反派表情，直觀傳達威脅性</li><li>透明外殼還原血清型 3 的厚重莢膜</li></ul>
-    <figure><img src="img/02-ip.webp" width="340" height="300" alt="血清型3 角色揮手動畫" loading="lazy"></figure>
+    <figure><img src="02-ip.webp" width="340" height="300" alt="血清型3 角色揮手動畫" loading="lazy"></figure>
     <ul><li>以血清型「3」打造觸鬚，強化角色識別度</li><li>醒目的「3」字標誌，讓人一眼認出細菌身分</li></ul>
   </div></div>
   <div class="swatch" role="list" aria-label="IP 角色用色">
@@ -333,14 +333,14 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
     <div role="listitem" style="background:#fff;color:#333">C 0　M 0　Y 0　K 0</div>
     <div role="listitem" style="background:#000;color:#fff">C 0　M 0　Y 0　K 100</div>
   </div>
-  <div class="full sun" style="--soft:#e9e9e9"><div class="sw"><img src="img/02-poster-base.webp" width="2000" height="1126" alt="候診室牆面海報：別讓血清型3有機可乘" loading="lazy"><img class="ch" src="img/02-c-vil.webp" width="675" height="497" alt="" aria-hidden="true" loading="lazy" style="left:33.25%;top:30.5941%;width:21.0938%;transform-origin:45.89% 100.4%;animation:chbreathe 3.2s ease-in-out infinite"><img class="ch" src="img/02-c-lung.webp" width="447" height="451" alt="" aria-hidden="true" loading="lazy" style="left:53.5%;top:32.482%;width:13.9688%;transform-origin:65.55% 92.57%;animation:chsway 2.6s ease-in-out infinite alternate"><img class="ch" src="img/02-c-b0.webp" width="132" height="118" alt="" aria-hidden="true" loading="lazy" style="left:32.0938%;top:27.9845%;width:4.125%;transform-origin:49.62% 49.58%;animation:chfloat 3.4s ease-in-out -1.4s infinite alternate"><img class="ch" src="img/02-c-b1.webp" width="147" height="130" alt="" aria-hidden="true" loading="lazy" style="left:29.5312%;top:37.035%;width:4.5938%;transform-origin:49.32% 49.42%"><img class="ch" src="img/02-c-b2.webp" width="132" height="117" alt="" aria-hidden="true" loading="lazy" style="left:66.4688%;top:24.5419%;width:4.125%;transform-origin:49.62% 49.57%;animation:chfloat 4.4s ease-in-out -2.8s infinite alternate"><img class="ch" src="img/02-c-b3.webp" width="127" height="92" alt="" aria-hidden="true" loading="lazy" style="left:32.5625%;top:53.0816%;width:3.9688%;transform-origin:49.61% 61.41%;animation:chfloat 4.9s ease-in-out -3.5s infinite alternate"><img class="lt" src="img/02-light.webp" width="1984" height="1637" alt="" aria-hidden="true" loading="lazy"></div></div>
+  <div class="full sun" style="--soft:#e9e9e9"><div class="sw"><img src="02-poster-base.webp" width="2000" height="1126" alt="候診室牆面海報：別讓血清型3有機可乘" loading="lazy"><img class="ch" src="02-c-vil.webp" width="675" height="497" alt="" aria-hidden="true" loading="lazy" style="left:33.25%;top:30.5941%;width:21.0938%;transform-origin:45.89% 100.4%;animation:chbreathe 3.2s ease-in-out infinite"><img class="ch" src="02-c-lung.webp" width="447" height="451" alt="" aria-hidden="true" loading="lazy" style="left:53.5%;top:32.482%;width:13.9688%;transform-origin:65.55% 92.57%;animation:chsway 2.6s ease-in-out infinite alternate"><img class="ch" src="02-c-b0.webp" width="132" height="118" alt="" aria-hidden="true" loading="lazy" style="left:32.0938%;top:27.9845%;width:4.125%;transform-origin:49.62% 49.58%;animation:chfloat 3.4s ease-in-out -1.4s infinite alternate"><img class="ch" src="02-c-b1.webp" width="147" height="130" alt="" aria-hidden="true" loading="lazy" style="left:29.5312%;top:37.035%;width:4.5938%;transform-origin:49.32% 49.42%"><img class="ch" src="02-c-b2.webp" width="132" height="117" alt="" aria-hidden="true" loading="lazy" style="left:66.4688%;top:24.5419%;width:4.125%;transform-origin:49.62% 49.57%;animation:chfloat 4.4s ease-in-out -2.8s infinite alternate"><img class="ch" src="02-c-b3.webp" width="127" height="92" alt="" aria-hidden="true" loading="lazy" style="left:32.5625%;top:53.0816%;width:3.9688%;transform-origin:49.61% 61.41%;animation:chfloat 4.9s ease-in-out -3.5s infinite alternate"><img class="lt" src="02-light.webp" width="1984" height="1637" alt="" aria-hidden="true" loading="lazy"></div></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>跳脫傳統醫療文宣的冰冷排版，成功將生硬衛教轉化為易讀教材</p></div></div>
 </section>
 
 <!-- ============ 03 ============ -->
 <section class="project" id="p03" aria-labelledby="t03">
   <div class="hero">
-    <div class="glide"><img class="main" src="img/03-hero.webp" width="2000" height="1334" alt="精英公關集團社群貼文手機展示"></div>
+    <div class="glide"><img class="main" src="03-hero.webp" width="2000" height="1334" alt="精英公關集團社群貼文手機展示"></div>
     <div class="tags">#社群設計 #社群企劃 #AI動態生成</div>
     <div class="label"><div class="num">03</div><div class="name">精英公關集團｜社群維運</div></div>
   </div>
@@ -359,8 +359,8 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
   </div></div>
   <div class="xmas"><div class="inner">
     <div class="stage">
-      <img src="img/03-xmas.webp" width="2000" height="1333" alt="手持手機播放 AI 聖誕動態賀卡" decoding="async">
-      <video class="screen" src="img/03-xmas-card.mp4" poster="img/03-xmas-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI 聖誕動態賀卡影片，點一下開關聲音"></video>
+      <img src="03-xmas.webp" width="2000" height="1333" alt="手持手機播放 AI 聖誕動態賀卡" decoding="async">
+      <video class="screen" src="03-xmas-card.mp4" poster="03-xmas-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI 聖誕動態賀卡影片，點一下開關聲音"></video>
       <button class="sound" type="button" aria-pressed="false">🔇 點擊開啟聲音</button>
     </div>
     <div class="txt">
@@ -368,10 +368,10 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
       <p><span class="nw">為了展現集團在 AI 上的應用，我首度嘗試 AI 動態生成。</span><span class="rest">首先請 ChatGPT 協助生成動態 Prompt，再透過 Flow 進行影片運算。</span></p>
       <p>雖然過程中經歷了無數次的修改，但看到最終完整的 AI 動態賀卡順利誕生，甚至獲得主管的稱讚，真的非常有成就感～</p>
     </div>
-    <div class="qr">觀看完整影片<img src="img/03-qr.webp" width="228" height="228" alt="完整影片 QR code"></div>
+    <div class="qr">觀看完整影片<img src="03-qr.webp" width="228" height="228" alt="完整影片 QR code"></div>
   </div></div>
   <div class="strip"><div class="wrap"><span class="pill">AI 動態生成</span><p>解鎖新技能！讓 AI 動態在專案中完美落地</p></div></div>
-  <div class="full zoom" style="--soft:#ecf3d5"><div class="zw"><img class="zb" src="img/03-carousel-base.webp" width="2250" height="1286" alt="三則精英公關貼文：以社群懶人包形式分享集團得獎案例、短影音開箱實習生日常、結合梗圖方式傳達集團價值" loading="lazy"><img class="zt" src="img/03-carousel-text.webp" width="2250" height="1286" alt="" aria-hidden="true" loading="lazy"></div></div>
+  <div class="full zoom" style="--soft:#ecf3d5"><div class="zw"><img class="zb" src="03-carousel-base.webp" width="2250" height="1286" alt="三則精英公關貼文：以社群懶人包形式分享集團得獎案例、短影音開箱實習生日常、結合梗圖方式傳達集團價值" loading="lazy"><img class="zt" src="03-carousel-text.webp" width="2250" height="1286" alt="" aria-hidden="true" loading="lazy"></div></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>社群互動大幅提升，互動率成長超過100%！</p></div></div>
 </section>
 
@@ -379,7 +379,7 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
 <!-- ============ 04 ============ -->
 <section class="project" id="p04" aria-labelledby="t04">
   <div class="hero">
-    <div class="roll" role="img" aria-label="JERA 品牌圖形膠帶貼在白色方塊上的展示"><img class="main" src="img/04-hero-base.webp" width="3200" height="2133" alt="" loading="lazy"><img class="tp" src="img/04-tape0.webp" width="1678" height="1686" alt="" loading="lazy" style="--i:0;left:5.7812%;top:0;width:52.4375%"><img class="tp" src="img/04-tape1.webp" width="1618" height="1668" alt="" loading="lazy" style="--i:1;left:34.9688%;top:13.8772%;width:50.5625%"></div>
+    <div class="roll" role="img" aria-label="JERA 品牌圖形膠帶貼在白色方塊上的展示"><img class="main" src="04-hero-base.webp" width="3200" height="2133" alt="" loading="lazy"><img class="tp" src="04-tape0.webp" width="1678" height="1686" alt="" loading="lazy" style="--i:0;left:5.7812%;top:0;width:52.4375%"><img class="tp" src="04-tape1.webp" width="1618" height="1668" alt="" loading="lazy" style="--i:1;left:34.9688%;top:13.8772%;width:50.5625%"></div>
     <div class="tags">#周邊設計 #品牌延伸</div>
     <div class="label"><div class="num">04</div><div class="name">JERA｜永續周邊設計</div></div>
   </div>
@@ -396,15 +396,15 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
       <div><h3>【設計策略】</h3><p>解構並延伸品牌規範，分別將品牌名稱與核心能源意象化為幾何圖形，跳脫單純印製 Logo 的形式，同時保有品牌特色。</p></div>
     </div>
   </div></div>
-  <div class="full reveal" style="--soft:#fff" role="img" aria-label="手提 JERA 圖形塑膠袋，旁邊說明將 JERA 標準字以幾何圖形重新排列"><div class="rw"><img src="img/04-logo-bg.webp" width="2250" height="1279" alt="" loading="lazy"><img class="bag" src="img/04-logo-bag.webp" width="1163" height="618" alt="" loading="lazy" style="left:0;top:25.0977%;width:51.6889%"><img class="tx" src="img/04-logo-cap.webp" width="927" height="122" alt="" loading="lazy" style="left:50.4%;top:34.3237%;width:41.2%"><img class="gp" src="img/04-g0.webp" width="103" height="97" alt="" loading="lazy" style="--i:0;--x:-9vw;--y:4vw;--r:-140deg;left:61.2444%;top:57.7013%;width:4.5778%"><img class="gp" src="img/04-g1.webp" width="48" height="117" alt="" loading="lazy" style="--i:1;--x:7vw;--y:9vw;--r:120deg;left:63.7778%;top:47.6935%;width:2.1333%"><img class="gp" src="img/04-g2.webp" width="131" height="131" alt="" loading="lazy" style="--i:2;--x:-4vw;--y:10vw;--r:-75deg;left:68.4444%;top:47.8499%;width:5.8222%"><img class="gp" src="img/04-g3.webp" width="125" height="83" alt="" loading="lazy" style="--i:3;--x:10vw;--y:3vw;--r:160deg;left:68.6222%;top:58.7959%;width:5.5556%"><img class="gp" src="img/04-g4.webp" width="104" height="99" alt="" loading="lazy" style="--i:4;--x:-11vw;--y:7vw;--r:95deg;left:76.8%;top:47.6935%;width:4.6222%"><img class="gp" src="img/04-g5.webp" width="45" height="116" alt="" loading="lazy" style="--i:5;--x:5vw;--y:2vw;--r:-130deg;left:76.8%;top:56.2158%;width:2.0%"><img class="gp" src="img/04-g6.webp" width="132" height="132" alt="" loading="lazy" style="--i:6;--x:-6vw;--y:8vw;--r:70deg;left:82.6667%;top:54.9648%;width:5.8667%"><img class="gp" src="img/04-g7.webp" width="124" height="82" alt="" loading="lazy" style="--i:7;--x:9vw;--y:6vw;--r:-100deg;left:82.8889%;top:47.8499%;width:5.5111%"></div></div>
+  <div class="full reveal" style="--soft:#fff" role="img" aria-label="手提 JERA 圖形塑膠袋，旁邊說明將 JERA 標準字以幾何圖形重新排列"><div class="rw"><img src="04-logo-bg.webp" width="2250" height="1279" alt="" loading="lazy"><img class="bag" src="04-logo-bag.webp" width="1163" height="618" alt="" loading="lazy" style="left:0;top:25.0977%;width:51.6889%"><img class="tx" src="04-logo-cap.webp" width="927" height="122" alt="" loading="lazy" style="left:50.4%;top:34.3237%;width:41.2%"><img class="gp" src="04-g0.webp" width="103" height="97" alt="" loading="lazy" style="--i:0;--x:-9vw;--y:4vw;--r:-140deg;left:61.2444%;top:57.7013%;width:4.5778%"><img class="gp" src="04-g1.webp" width="48" height="117" alt="" loading="lazy" style="--i:1;--x:7vw;--y:9vw;--r:120deg;left:63.7778%;top:47.6935%;width:2.1333%"><img class="gp" src="04-g2.webp" width="131" height="131" alt="" loading="lazy" style="--i:2;--x:-4vw;--y:10vw;--r:-75deg;left:68.4444%;top:47.8499%;width:5.8222%"><img class="gp" src="04-g3.webp" width="125" height="83" alt="" loading="lazy" style="--i:3;--x:10vw;--y:3vw;--r:160deg;left:68.6222%;top:58.7959%;width:5.5556%"><img class="gp" src="04-g4.webp" width="104" height="99" alt="" loading="lazy" style="--i:4;--x:-11vw;--y:7vw;--r:95deg;left:76.8%;top:47.6935%;width:4.6222%"><img class="gp" src="04-g5.webp" width="45" height="116" alt="" loading="lazy" style="--i:5;--x:5vw;--y:2vw;--r:-130deg;left:76.8%;top:56.2158%;width:2.0%"><img class="gp" src="04-g6.webp" width="132" height="132" alt="" loading="lazy" style="--i:6;--x:-6vw;--y:8vw;--r:70deg;left:82.6667%;top:54.9648%;width:5.8667%"><img class="gp" src="04-g7.webp" width="124" height="82" alt="" loading="lazy" style="--i:7;--x:9vw;--y:6vw;--r:-100deg;left:82.8889%;top:47.8499%;width:5.5111%"></div></div>
   <div class="swatches"><div style="--c:#2180ba">C 85　M 30　Y 5　K 0</div><div style="--c:#7f94a0">C 55　M 35　Y 30　K 0</div></div>
-  <div class="full zoom" style="--soft:#cbe8ea"><div class="zw"><img class="zb" src="img/04-bags.webp" width="2250" height="1284" alt="白色與湖水綠兩款 JERA 圖形紙袋" loading="lazy"></div></div>
+  <div class="full zoom" style="--soft:#cbe8ea"><div class="zw"><img class="zb" src="04-bags.webp" width="2250" height="1284" alt="白色與湖水綠兩款 JERA 圖形紙袋" loading="lazy"></div></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>提案獲得客戶肯定，順利定案並投入製作</p></div></div>
 </section>
 <!-- ============ 05 ============ -->
 <section class="project" id="p05" aria-labelledby="t05">
   <div class="hero">
-    <div class="rise"><img class="main" src="img/05-hero.webp" width="2250" height="1500" alt="閃尼月刊摺頁小誌與 Instagram 帳號手機畫面，左下角附追蹤 QR code" loading="lazy"></div>
+    <div class="rise"><img class="main" src="05-hero.webp" width="2250" height="1500" alt="閃尼月刊摺頁小誌與 Instagram 帳號手機畫面，左下角附追蹤 QR code" loading="lazy"></div>
     <div class="tags">#個人品牌 #社群設計 #企劃編輯</div>
     <div class="label"><div class="num">05</div><div class="name">閃尼月刊｜獨立生活誌</div></div>
   </div>
@@ -422,9 +422,9 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
       <div><h3>【設計策略】</h3><p>以月刊為概念，在 Instagram 上創造屬於我的小天地，將生活大小事、路上觀察與身邊親友的互動設計成圖文，用自己喜歡的視覺風格將這些珍貴的回憶紀錄下來！</p></div>
     </div>
   </div></div>
-  <div class="full" style="--soft:#fbe9f1"><div class="kw"><img src="img/05-collage.webp" width="2250" height="1280" alt="閃尼月刊歷期 Instagram 貼文拼貼：旅程記錄、人物介紹、打工換宿日記等" loading="lazy"></div></div>
+  <div class="full" style="--soft:#fbe9f1"><div class="kw"><img src="05-collage.webp" width="2250" height="1280" alt="閃尼月刊歷期 Instagram 貼文拼貼：旅程記錄、人物介紹、打工換宿日記等" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">內容企劃</span><p>發想多元主題企劃，以圖文記錄生活大小事，創造互動與共鳴</p></div></div>
-  <div class="full duo" style="--soft:#fbe9f1"><div class="dw" role="img" aria-label="貼文與四格漫畫展示，旁邊列出三大企劃主題：深度體驗與旅程記錄、路上觀察創作、月刊式生活誌"><img src="img/05-show-base.webp" width="2250" height="1282" alt="" loading="lazy"><img class="dl" src="img/05-show-l.webp" width="2250" height="1282" alt="" loading="lazy" style="left:0;top:0;width:100%"><img class="dr" src="img/05-show-r.webp" width="625" height="1141" alt="" loading="lazy" style="left:72.2222%;top:0;width:27.7778%"></div></div>
+  <div class="full duo" style="--soft:#fbe9f1"><div class="dw" role="img" aria-label="貼文與四格漫畫展示，旁邊列出三大企劃主題：深度體驗與旅程記錄、路上觀察創作、月刊式生活誌"><img src="05-show-base.webp" width="2250" height="1282" alt="" loading="lazy"><img class="dl" src="05-show-l.webp" width="2250" height="1282" alt="" loading="lazy" style="left:0;top:0;width:100%"><img class="dr" src="05-show-r.webp" width="625" height="1141" alt="" loading="lazy" style="left:72.2222%;top:0;width:27.7778%"></div></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>能自由嘗試的個人設計實驗室，目前已累積 200+ 粉絲</p></div></div>
 </section>
 
