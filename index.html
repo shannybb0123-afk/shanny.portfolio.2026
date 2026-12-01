@@ -64,7 +64,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .label .num{font-family:var(--f-num);font-size:clamp(56px,10vw,120px);line-height:1;color:#fff;-webkit-text-stroke:3px var(--title);paint-order:stroke fill}
 .label .name{font-weight:500;font-size:clamp(14px,1.6vw,20px);letter-spacing:.08em}
 @media (max-width:760px){
-  .tags{position:static;display:inline-block;margin:16px max(16px,env(safe-area-inset-left,0px)) 0}
+  .hero{display:flex;flex-direction:column}
+  .tags{position:static;order:-1;align-self:flex-start;margin:16px max(16px,env(safe-area-inset-left,0px)) 8px}
   .label{position:static;padding:8px max(16px,env(safe-area-inset-right,0px)) 20px}
 }
 
@@ -170,6 +171,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #p05{--hero:#eeefef;--band:#f19ec2;--title:#d967a4;--accent:#e397bb;--strip:#c8aed2;--strip-ink:#fff}
 #p05 .result p{color:#d967a4}
 #p05 .hero .rise{overflow:hidden}
+.qr5{display:none}
+@media (min-width:761px){br.m{display:none}}
 .js .rise img{opacity:0;transform:translateY(6%)}
 .js .rise.in img{opacity:1;transform:none;transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .kb .kw{max-width:1600px;margin:0 auto;overflow:hidden}
@@ -247,6 +250,50 @@ body{max-width:1600px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.06)}
 .xmas h3,.band h3{margin-left:-.5em}
 footer{background:#f6f6f6}
 footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+/* 手機版 */
+@media (max-width:600px){
+  .intro{padding-block:44px 40px}
+  .intro p{margin-top:10px;font-size:15px}
+  .index{grid-template-columns:1fr;gap:8px;margin-top:28px}
+  .index a{flex-direction:row;align-items:center;gap:14px;padding:12px 16px;border-radius:14px}
+  .index a b{font-size:28px;margin-top:0}
+  .index a span{font-size:14px}
+  .swatch{grid-template-columns:1fr}
+  .swatch div{padding:16px 12px}
+  .strip p,.result p{font-size:16px;letter-spacing:.08em;text-wrap:balance}
+  .strip .wrap,.result .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding-block:30px}
+}
+@media (max-width:760px){
+  .xmas .qr{position:static;display:flex;align-items:center;gap:12px;padding:4px max(16px,env(safe-area-inset-left,0px)) 28px;text-align:left}
+  .xmas .qr{flex-direction:column;align-items:flex-end;gap:8px;padding:4px max(16px,env(safe-area-inset-right,0px)) 28px;text-align:right}
+  .xmas .qr{width:fit-content;margin-left:auto;align-items:stretch}
+  .xmas .qr img{width:0;min-width:100%;margin-top:0}
+  .xmas .inner{overflow:hidden}
+  .xmas .stage{width:348.8%;margin:-39.5% 0 -53.5% -124.75%;clip-path:inset(17% 0 23% 0)}
+  .xmas .txt{position:relative;left:0;top:0;padding-bottom:20px}
+  .xmas .qr{display:none}
+}
+@media (max-width:760px){
+  #p01 .hero{--ht:#ddebdd;--hb:#ddecde}
+  #p02 .hero{--ht:#d9d9d9;--hb:#d3d4d4}
+  #p03 .hero{--ht:#fae0cf;--hb:#f3d9c9}
+  #p04 .hero{--ht:#a0a1a8;--hb:#eaeced}
+  #p04 .hero{background:linear-gradient(90deg,#ebedef 39%,#9c9da3 41%) top/100% 50.5% no-repeat,linear-gradient(#e9ebed,#e9ebed) bottom/100% 50% no-repeat}
+  #p04 .hero>div:first-child{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 62%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 62%,transparent)}
+  .xmas .nw,.xmas .rest{display:inline}
+  #p05 .hero{--ht:#eeecea;--hb:#efefef}
+  #p05 .qr5{display:block;position:absolute;left:calc(max(16px,env(safe-area-inset-left,0px)) - 2px);bottom:23px;width:64px;height:auto}
+  .hero{background:linear-gradient(var(--ht) 50%,var(--hb) 50%)}
+  .band .meta,.tools,.band .right p{font-size:15px}
+  .tools{flex-wrap:nowrap;gap:5px;white-space:nowrap}
+  #p02 .hero,#p03 .hero{overflow:hidden}
+  #p03 .glide{width:144%;max-width:none;margin:-6% 0 -6% -22%}
+  .ip ul,.ip ul.l{text-align:center}
+  #p02 .wave{width:120%;max-width:none;margin:-3% 0 -3% -12%}
+  .tools .star{width:38px;height:36px;font-size:12px;flex:none}
+  .tools .chip{padding:1px 7px;font-size:13px}
+  .hero>div:first-child{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+}
 </style>
 
 <nav class="nav" aria-label="作品目錄">
@@ -404,7 +451,8 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
 <!-- ============ 05 ============ -->
 <section class="project" id="p05" aria-labelledby="t05">
   <div class="hero">
-    <div class="rise"><img class="main" src="05-hero.webp" width="2250" height="1500" alt="閃尼月刊摺頁小誌與 Instagram 帳號手機畫面，左下角附追蹤 QR code" loading="lazy"></div>
+    <div class="rise"><picture><source media="(max-width:760px)" srcset="05-hero-m.webp"><img class="main" src="05-hero.webp" width="2250" height="1500" alt="閃尼月刊摺頁小誌與 Instagram 帳號手機畫面，左下角附追蹤 QR code" loading="lazy"></picture></div>
+    <img class="qr5" src="05-qr.webp" width="265" height="357" alt="立即掃碼追蹤 Instagram QR code" loading="lazy">
     <div class="tags">#個人品牌 #社群設計 #企劃編輯</div>
     <div class="label"><div class="num">05</div><div class="name">閃尼月刊｜獨立生活誌</div></div>
   </div>
@@ -425,12 +473,12 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
   <div class="full" style="--soft:#fbe9f1"><div class="kw"><img src="05-collage.webp" width="2250" height="1280" alt="閃尼月刊歷期 Instagram 貼文拼貼：旅程記錄、人物介紹、打工換宿日記等" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">內容企劃</span><p>發想多元主題企劃，以圖文記錄生活大小事，創造互動與共鳴</p></div></div>
   <div class="full duo" style="--soft:#fbe9f1"><div class="dw" role="img" aria-label="貼文與四格漫畫展示，旁邊列出三大企劃主題：深度體驗與旅程記錄、路上觀察創作、月刊式生活誌"><img src="05-show-base.webp" width="2250" height="1282" alt="" loading="lazy"><img class="dl" src="05-show-l.webp" width="2250" height="1282" alt="" loading="lazy" style="left:0;top:0;width:100%"><img class="dr" src="05-show-r.webp" width="625" height="1141" alt="" loading="lazy" style="left:72.2222%;top:0;width:27.7778%"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>能自由嘗試的個人設計實驗室，目前已累積 200+ 粉絲</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>能自由嘗試的個人設計實驗室，<br class="m">目前已累積 200+ 粉絲</p></div></div>
 </section>
 
 <script>
 (()=>{const h=document.querySelector('.intro h1'),t=h&&h.firstElementChild,c=document.querySelector('.index a[href="#p02"]');if(!t||!c)return;
-const fit=()=>{h.style.fontSize='';const fs=parseFloat(getComputedStyle(h).fontSize),ls=parseFloat(getComputedStyle(h).letterSpacing)||0,w=t.getBoundingClientRect().width-ls,target=c.getBoundingClientRect().right-t.getBoundingClientRect().left;if(w>0&&target>0)h.style.fontSize=(fs*target/w)+'px'};
+const fit=()=>{h.style.fontSize='';const fs=parseFloat(getComputedStyle(h).fontSize),ls=parseFloat(getComputedStyle(h).letterSpacing)||0,w=t.getBoundingClientRect().width-ls,sub=document.querySelector('.intro p'),mob=matchMedia('(max-width:600px)').matches;let R=c.getBoundingClientRect().right;if(mob&&sub){const r=document.createRange();r.selectNodeContents(sub);const rs=r.getClientRects();R=rs[rs.length-1].right}const target=R-t.getBoundingClientRect().left;if(w>0&&target>0)h.style.fontSize=(fs*target/w)+'px'};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
 </script>
 <footer><div class="wrap"><span>© 2026 Shanny</span><a href="#top" style="color:inherit">回到頂端 ↑</a></div></footer>
@@ -443,5 +491,6 @@ v.addEventListener('click',t);b.addEventListener('click',t);
 const lb=()=>{b.textContent=v.muted?'🔇 點擊開啟聲音':'🔊 點擊關閉聲音';b.setAttribute('aria-pressed',String(!v.muted))};
 if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(v.paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})}else{v.pause();v.muted=true;lb()}}),{threshold:0}).observe(document.querySelector('.xmas'));})();
 </script>
+
 
 </body></html>
