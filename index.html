@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap">
 <script>document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded',()=>{const z=document.querySelectorAll('.zoom,.wipe,.sun,.glide,.reveal,.roll,.rise,.kb,.duo');if(!('IntersectionObserver' in window)){document.querySelectorAll('.slide').forEach(e=>e.classList.add('in'));z.forEach(e=>e.classList.add('in'));return}
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.3)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in')}),{threshold:[0,.3]});z.forEach(e=>o.observe(e));const o2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -70% 0px'});document.querySelectorAll('.slide').forEach(e=>o2.observe(e))});
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.3)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in')}),{threshold:[0,.3]});z.forEach(e=>o.observe(e));const o2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'0px 0px -70% 0px'});document.querySelectorAll('.slide').forEach(e=>{if(!e.closest('#p01'))o2.observe(e)})});
 addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.nav a.n')],S=L.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const f=()=>{const y=innerHeight*.4;let c=null;S.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)c=s});if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){const t=S.filter(s=>s.getBoundingClientRect().top<innerHeight);if(t.length){const h=t.find(s=>'#'+s.id===location.hash);c=h||t[t.length-1]}}L.forEach(a=>{const on=c&&a.getAttribute('href')==='#'+c.id;a.classList.toggle('on',!!on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 addEventListener('scroll',f,{passive:true});addEventListener('hashchange',f);addEventListener('resize',f);f()});</script>
@@ -14,6 +14,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('hashchange',f);add
 @font-face{font-family:"GenSenRounded";src:url("gensen-M.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"GenSenRounded";src:url("gensen-B.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"GenSenRounded";src:url("gensen-H.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"GenSenRounded";src:url("gensen-Rx.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+4E82}
 /* 版型：依「作品集_01～03」排版稿，一個專案一段長捲動區塊，每段用自己的主題色 */
 :root{
   color-scheme: light;
@@ -95,6 +96,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .slide .ly{z-index:calc(5 - var(--i))}
 .js .slide .ly{transform:translateX(-30vw);opacity:0}
 .js .slide.in .ly{transform:none;opacity:1;transition:transform .9s cubic-bezier(.2,.75,.25,1) calc(var(--i)*.22s),opacity .55s ease calc(var(--i)*.22s)}
+.js #p01 .slide.in .ly{transition:transform .6s cubic-bezier(.2,.75,.25,1) calc(var(--i)*.12s),opacity .4s ease calc(var(--i)*.12s)}
 @media (prefers-reduced-motion:reduce){.js .slide .ly{transform:none;opacity:1;transition:none}}
 .glide{overflow:hidden}
 .glide img{display:block}
@@ -209,23 +211,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:600px){.swatches div{font-size:12px;letter-spacing:.03em;padding:18px 4px}}
 .xmas{position:relative;background:#2f5a3a}
 .xmas img{width:100%;height:auto}
-.xmas .inner{position:relative;max-width:1600px;margin:0 auto}
-.xmas .stage{position:relative}
+.xmas .inner{position:relative;max-width:1600px;margin:0 auto;overflow:hidden}
+.xmas .stage{position:relative;width:128.6%;margin:-13.1% 0 -15.9% 0}
 .js .xmas .stage{opacity:0;transition:opacity .5s ease}
 .js .xmas .stage.ready{opacity:1}
 .xmas .screen{position:absolute;left:42.75%;top:23.1%;width:14.7%;height:47.3%;object-fit:cover;border-radius:12%/5.6%;background:#000;cursor:pointer}
 .xmas .sound{position:absolute;left:50%;top:72%;transform:translateX(-50%);border:0;border-radius:999px;padding:4px 12px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:clamp(11px,1vw,13px);cursor:pointer;white-space:nowrap}
 .xmas .sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .carousel img.c{max-width:1400px;width:100%;margin:0 auto}
-.xmas .txt{position:absolute;left:6%;top:9%;width:36%;color:#fff;font-size:clamp(12px,1.35vw,16px);text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.xmas h3{margin:0 0 8px;font-size:clamp(18px,2.2vw,26px)}
-.xmas .txt p{margin:0 0 12px}
+.xmas .txt{position:absolute;left:11.5%;top:13.6%;width:32%;color:#fff;font-size:clamp(13px,1.6vw,16px);line-height:1.8;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.xmas h3{margin:0 0 4px;font-size:19px;line-height:1.8}
+.xmas .txt p{margin:0 0 1em;text-align:justify;text-wrap:pretty}
 .xmas .nw,.xmas .rest{display:block}
-@media (min-width:761px){.xmas .nw{white-space:nowrap}.xmas .txt{width:fit-content}.xmas .rest,.xmas .txt p+p{contain:inline-size}}
-.xmas .qr{position:absolute;right:5%;bottom:8%;text-align:center;color:#fff;font-size:clamp(11px,1.2vw,15px);font-weight:700}
-.xmas .qr img{width:clamp(64px,10vw,120px);border-radius:10px;margin-top:6px}
+.xmas .qr{position:absolute;right:7.8%;bottom:8%;text-align:center;color:#fff;font-size:clamp(11px,1.2vw,15px);font-weight:700}
+.xmas .qr img{width:clamp(64px,10vw,160px);border-radius:10px;margin-top:6px}
 @media (max-width:760px){
-  .xmas .txt{position:static;width:auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font-size:15px}
+  .xmas .txt{position:static;width:auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font-size:15px;line-height:inherit;letter-spacing:.04em}
+  .xmas .txt p{margin:0 0 12px;text-align:start}
+  .xmas h3{margin:0 0 8px;font-size:clamp(18px,2.2vw,26px);line-height:inherit}
 }
 .carousel .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;font-weight:700;font-size:15px;margin-bottom:8px}
 @media (max-width:760px){.carousel .notes{grid-template-columns:1fr}}
@@ -343,9 +346,9 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
       <div><h3>【設計策略】</h3><p>以懶人包式圖文與結合時事梗，將複雜科技轉化為易讀又有趣的生活常識，同時融入官方吉祥物「鐵克」與「魯基」，為貼文增添親和力與趣味性。</p></div>
     </div>
   </div></div>
-  <div class="full zoom" style="--soft:#dfe0e7"><div class="zw"><img class="zb" src="01-process-base.webp" width="2250" height="1225" alt="貼文結構：解析產業痛點與現況、拆解穿戴步驟、帶出技術亮點與成效、加入吉祥物 CTA" loading="lazy"><img class="zt" src="01-process-text.webp" width="2250" height="1225" alt="" aria-hidden="true" loading="lazy"></div></div>
+  <div class="full zoom" style="--soft:#dfe0e7"><div class="zw"><img class="zb" src="01-process-base.webp" width="3600" height="2048" alt="貼文結構：解析產業痛點與現況、拆解穿戴步驟、帶出技術亮點與成效、加入吉祥物 CTA" loading="lazy"><img class="zt" src="01-process-text.webp" width="3600" height="2048" alt="" aria-hidden="true" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">懶人包式圖文</span><p>讓科技走入大眾生活！</p></div></div>
-  <div class="full wall"><img src="01-wall.webp" width="1800" height="1044" alt="解密科技寶藏歷年貼文拼貼" loading="lazy"></div>
+  <div class="full wall"><img src="01-wall.webp" width="3600" height="2055" alt="解密科技寶藏歷年貼文拼貼" loading="lazy"></div>
   <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>獲選為年度公部門社群營運成功典範！</p></div></div>
 </section>
 
@@ -412,14 +415,14 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
     </div>
     <div class="txt">
       <h3>【AI 聖誕節賀卡】</h3>
-      <p><span class="nw">為了展現集團在 AI 上的應用，我首度嘗試 AI 動態生成。</span><span class="rest">首先請 ChatGPT 協助生成動態 Prompt，再透過 Flow 進行影片運算。</span></p>
-      <p>雖然過程中經歷了無數次的修改，但看到最終完整的 AI 動態賀卡順利誕生，甚至獲得主管的稱讚，真的非常有成就感～</p>
+      <p>為展現集團的 AI 應用，首度挑戰以 ChatGPT 寫 Prompt、Flow 純文字生成動態賀卡。過程中反覆調校指令，排除雪人和小木屋變形、文字重複與物件亂入等問題，並精準設定由遠拉近的運鏡與飄雪特效，守住溫暖且自然的聖誕氛圍。</p>
+      <p>針對秒數不足，更以末幀畫面延伸銜接結尾，最後進 Premiere 上字完稿，最終成品也獲得主管高度肯定。</p>
     </div>
     <div class="qr">觀看完整影片<img src="03-qr.webp" width="228" height="228" alt="完整影片 QR code"></div>
   </div></div>
-  <div class="strip"><div class="wrap"><span class="pill">AI 動態生成</span><p>解鎖新技能！讓 AI 動態在專案中完美落地</p></div></div>
+  <div class="strip"><div class="wrap"><span class="pill">AI 動態生成</span><p>解鎖新技能，讓 AI 動態在專案中完美落地</p></div></div>
   <div class="full zoom" style="--soft:#ecf3d5"><div class="zw"><img class="zb" src="03-carousel-base.webp" width="2250" height="1286" alt="三則精英公關貼文：以社群懶人包形式分享集團得獎案例、短影音開箱實習生日常、結合梗圖方式傳達集團價值" loading="lazy"><img class="zt" src="03-carousel-text.webp" width="2250" height="1286" alt="" aria-hidden="true" loading="lazy"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>社群互動大幅提升，互動率成長超過100%！</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>社群互動大幅提升，互動率成長超過100%</p></div></div>
 </section>
 
 <!-- ============ 04、05 ============ -->
@@ -473,13 +476,35 @@ footer .wrap{padding-block:40px;display:flex;justify-content:space-between;flex-
   <div class="full" style="--soft:#fbe9f1"><div class="kw"><img src="05-collage.webp" width="2250" height="1280" alt="閃尼月刊歷期 Instagram 貼文拼貼：旅程記錄、人物介紹、打工換宿日記等" loading="lazy"></div></div>
   <div class="strip"><div class="wrap"><span class="pill">內容企劃</span><p>發想多元主題企劃，以圖文記錄生活大小事，創造互動與共鳴</p></div></div>
   <div class="full duo" style="--soft:#fbe9f1"><div class="dw" role="img" aria-label="貼文與四格漫畫展示，旁邊列出三大企劃主題：深度體驗與旅程記錄、路上觀察創作、月刊式生活誌"><img src="05-show-base.webp" width="2250" height="1282" alt="" loading="lazy"><img class="dl" src="05-show-l.webp" width="2250" height="1282" alt="" loading="lazy" style="left:0;top:0;width:100%"><img class="dr" src="05-show-r.webp" width="625" height="1141" alt="" loading="lazy" style="left:72.2222%;top:0;width:27.7778%"></div></div>
-  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>能自由嘗試的個人設計實驗室，<br class="m">目前已累積 200+ 粉絲</p></div></div>
+  <div class="result"><div class="wrap"><span class="pill">成效亮點</span><p>單篇最高破萬觀看、27.7%互動率，<br class="m">粉絲黏著度與回訪率高</p></div></div>
 </section>
 
 <script>
 (()=>{const h=document.querySelector('.intro h1'),t=h&&h.firstElementChild,c=document.querySelector('.index a[href="#p02"]');if(!t||!c)return;
 const fit=()=>{h.style.fontSize='';const fs=parseFloat(getComputedStyle(h).fontSize),ls=parseFloat(getComputedStyle(h).letterSpacing)||0,w=t.getBoundingClientRect().width-ls,sub=document.querySelector('.intro p'),mob=matchMedia('(max-width:600px)').matches;let R=c.getBoundingClientRect().right;if(mob&&sub){const r=document.createRange();r.selectNodeContents(sub);const rs=r.getClientRects();R=rs[rs.length-1].right}const target=R-t.getBoundingClientRect().left;if(w>0&&target>0)h.style.fontSize=(fs*target/w)+'px'};
 fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+</script>
+<script>
+/* 01 主視覺動畫：等捲動停下來（含頓點滑完）再開始播放，離開畫面後重置 */
+(()=>{const sl=document.querySelector('#p01 .slide');if(!sl)return;let tm;
+const vis=()=>{const r=sl.getBoundingClientRect();return [Math.min(r.bottom,innerHeight)-Math.max(r.top,0),Math.min(r.height,innerHeight)]};
+const chk=()=>{const r=sl.getBoundingClientRect(),n=document.querySelector('.nav'),nh=n?n.offsetHeight:0,[v]=vis();if(v>0&&(r.top<=nh+40||(r.top>=nh&&r.bottom<=innerHeight)))sl.classList.add('in')};
+addEventListener('scroll',()=>{const [v]=vis();if(v<=0)sl.classList.remove('in');clearTimeout(tm);tm=setTimeout(chk,80)},{passive:true});
+addEventListener('load',()=>setTimeout(chk,160));})();
+/* 01 主視覺頓點：滑鼠滾輪往下（或從下方往上）經過 01 主視覺時，不論滾多大力都先以漸慢方式停在這一段 */
+(()=>{const hero=document.querySelector('#p01 .hero'),nav=document.querySelector('.nav');if(!hero||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let busy=false,lastWheel=0,hold=0;
+const target=()=>Math.round(hero.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0));
+const ease=t=>1-Math.pow(1-t,4);
+const go=y=>{busy=true;const y0=scrollY,d=y-y0,T=Math.min(800,Math.max(500,Math.abs(d)*.7)),t0=performance.now();
+const step=n=>{const k=Math.min(1,(n-t0)/T);scrollTo({top:y0+d*ease(k),behavior:'instant'});if(k>=.4){const s=hero.querySelector('.slide');s&&s.classList.add('in')}if(k<1)requestAnimationFrame(step);else{busy=false;hold=performance.now()}};requestAnimationFrame(step)};
+addEventListener('wheel',e=>{if(e.ctrlKey)return;const now=performance.now(),gap=now-lastWheel;lastWheel=now;
+if(busy){e.preventDefault();return}
+if(hold&&gap<180){e.preventDefault();hold=now;return}hold=0;
+const y=target(),cur=scrollY,vh=innerHeight;
+if(e.deltaY>0&&cur<y-2&&y-cur<vh*1.2){e.preventDefault();go(y)}
+else if(e.deltaY<0&&cur>y+2&&cur-y<vh*.9){e.preventDefault();go(y)}},{passive:false});
+})();
 </script>
 <footer><div class="wrap"><span>© 2026 Shanny</span><a href="#top" style="color:inherit">回到頂端 ↑</a></div></footer>
 
