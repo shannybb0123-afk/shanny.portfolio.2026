@@ -314,6 +314,8 @@ body.os{overflow:hidden;background:#f7f1ea}
 
 /* 便利貼 */
 .note{width:300px;padding:22px 22px 18px;background:#fff3a6;color:#4a4030;box-shadow:0 12px 24px -10px rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.04);transform:rotate(-2.5deg);z-index:20;cursor:grab;font-size:14px;line-height:1.75}
+@media (min-width:761px){.note .mbr,.note .mtxt{display:none}}
+@media (max-width:760px){.note .dtxt{display:none}}
 @media (min-width:761px){.note{width:auto;min-width:300px}.note .hint span:last-child{white-space:nowrap}}
 .note::before{content:"";position:absolute;left:50%;top:-12px;width:92px;height:24px;transform:translateX(-50%) rotate(2deg);background:rgba(144,196,228,.6);mix-blend-mode:multiply}
 .note h1{margin:0 0 6px;font-size:22px;line-height:1.3;letter-spacing:.04em}
@@ -442,8 +444,13 @@ body.flat .classic{display:block;max-width:1600px;margin:var(--bar) auto 0;backg
 @media (max-width:760px){
   .desk-grid .me{grid-column:1/-1;width:100%;padding:6px 10px 0 4px;justify-content:center}
   .me-photo{height:250px}
-  .desk-grid .me .note{flex:1 1 auto;width:auto;margin:0 0 0 -26px;padding:18px 14px 14px;font-size:12.5px;transform:rotate(1.5deg)}
-  .me .note h1{font-size:17px}
+  .desk-grid .me .note{flex:0 1 auto;min-width:0;width:auto;margin:0 0 0 -26px;padding:16px 14px 12px;font-size:12px;line-height:1.65;transform:rotate(1.5deg)}
+  .me .note h1{font-size:16px;margin-bottom:4px}
+  .me .note .roles{white-space:nowrap;font-size:clamp(9px,2.75vw,12px);letter-spacing:-.03em}
+  .me .note p{margin-bottom:7px}
+  .me .note .hint{font-size:11.5px;margin:0}
+  .me .note .hint .dline{display:none}
+  .me .note::before{width:70px;height:18px;top:-9px}
   .me .note ul{display:none}
 }
 .os-menubar .logo{cursor:pointer;border-radius:6px;padding:2px 6px;margin-left:-6px;transition:background .15s}.os-menubar .logo:hover{background:rgba(0,0,0,.06)}
@@ -496,8 +503,8 @@ html.bear,html.bear *{cursor:none!important}
     
     <div class="me drag" id="me" style="left:3.6%;top:38.6%"><img class="me-photo" draggable="false" src="me.webp" width="623" height="1000" alt="Shanny 的照片"><div class="note" id="note" role="note">
       <h1>嗨！我是 Shanny</h1>
-      <p>視覺設計｜社群企劃｜IP 設計｜AI 生成</p>
-      <p class="hint"><span aria-hidden="true">✦</span><span>歡迎來到我的桌面！點擊資料夾打開作品，<br>視窗和資料夾都可以拖著玩唷～</span></p>
+      <p class="roles">視覺設計｜社群企劃｜IP 設計｜AI 生成</p>
+      <p class="hint"><span aria-hidden="true">✦</span><span>歡迎來到我的桌面！<br class="mbr"><span class="mtxt">點擊資料夾就可以打開作品～</span><span class="dtxt">點擊資料夾打開作品，</span><span class="dline"><br>視窗和資料夾都可以拖著玩唷～</span></span></p>
     </div></div>
   </div>
   
